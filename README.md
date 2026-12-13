@@ -83,7 +83,7 @@ node dev/art/render.mjs art
 node dev/art/render.mjs screenshots
 ```
 
-- **The mark** is drawn in code (`dev/art/mark.mjs`), redrawn from loom21.com's 30 px favicon: six bands, alternating `#F7931A` and black. Replace it with the original vector logo when there is one. The banner's purple is loom21.com's `--brand` (`#673ab7`).
+- **The logos** are loom21's own: `dev/art/logo-mark.svg` (the black and `#f7931a` mark, the icon) and `dev/art/logo-wordmark.svg` (the mark and LOOM21, on the banner), made by `dev/art/clean-logos.mjs` from the Inkscape originals with the editor's metadata left out. The banner's purple is loom21.com's `--brand` (`#673ab7`).
 - **The screenshots** come from the local site above with the mock API. They expect the site named "Honey & Co" and the page "Our honey" (`WP_PAGE`, default 9) with the paragraph and the Buy button block; the test pages hidden; Plugin Check deactivated, so the Settings menu is the usual one. The editor's picker and the settings page are signed in; the checkout is signed out, as a visitor sees it.
 
 ## License

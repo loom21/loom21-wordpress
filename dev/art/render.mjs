@@ -3,17 +3,20 @@
 //   node dev/art/render.mjs art          the icon and the banner
 //   node dev/art/render.mjs screenshots  the screenshots, from the local WordPress (dev/README) and the mock API
 import { createRequire } from 'node:module';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { mark } from './mark.mjs';
 
 const require = createRequire(new URL('../../../loom21-buy-button/package.json', import.meta.url));
 const { chromium } = require('playwright');
 
 const out = name => fileURLToPath(new URL(`../../.wordpress-org/${name}`, import.meta.url));
-const honey = readFileSync(new URL('./honey.svg', import.meta.url), 'utf8');
-const markSvg = (size, extra = '') =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-102 -102 204 204" width="${size}" height="${size}" ${extra}>${mark({ w: 18, g: 5 })}</svg>`;
+const artFile = name => readFileSync(new URL(`./${name}`, import.meta.url), 'utf8');
+const honey = artFile('honey.svg');
+// loom21's logos (clean-logos.mjs makes these from the Inkscape originals).
+const logoMark = artFile('logo-mark.svg').trim();
+const logoWordmark = artFile('logo-wordmark.svg').trim();
+const sized = (svg, width, height, extra = '') => svg.replace('<svg ', `<svg width="${width}" height="${height}" ${extra} `);
+const markSvg = (size, extra = '') => sized(logoMark, size, size, extra);
 
 const PURPLE = '#673ab7';
 const PURPLE_DARK = '#4527a0';
@@ -29,10 +32,8 @@ const bannerHtml = `<!doctype html><html><head><style>
   .b { position: relative; width: 772px; height: 250px; overflow: hidden; color: #fff;
        background: radial-gradient(120% 140% at 0% 0%, ${PURPLE} 0%, ${PURPLE_DARK} 70%, #311b92 100%); }
   .ghost { position: absolute; right: -60px; top: -90px; opacity: .10; }
-  .brand { position: absolute; left: 32px; top: 28px; display: flex; align-items: center; gap: 12px; }
-  .tile { width: 46px; height: 46px; border-radius: 12px; background: #fff; display: grid; place-items: center; }
-  .word { font-size: 26px; font-weight: 800; letter-spacing: 3px; }
-  .word span { color: transparent; -webkit-text-stroke: 1.4px #fff; }
+  .brand { position: absolute; left: 32px; top: 26px; background: #fff; border-radius: 12px; padding: 8px 14px 6px 10px;
+           box-shadow: 0 8px 20px rgba(20, 0, 60, .25); line-height: 0; }
   .head { position: absolute; left: 32px; top: 92px; width: 420px; font-size: 24px; line-height: 1.2; font-weight: 700; }
   .sub { position: absolute; left: 32px; top: 160px; font-size: 14px; opacity: .85; }
   .card { position: absolute; right: 36px; top: 34px; width: 250px; background: #fff; color: #1f1f1f; border-radius: 14px;
@@ -51,8 +52,8 @@ const bannerHtml = `<!doctype html><html><head><style>
           border-radius: 999px; padding: 6px 12px; box-shadow: 0 8px 20px rgba(20, 0, 60, .3); }
 </style></head><body>
 <div class="b">
-  ${markSvg(420, 'class="ghost"').replace(/#000000/g, '#ffffff').replace(/#F7931A/g, '#ffffff')}
-  <div class="brand"><div class="tile">${markSvg(36)}</div><div class="word">LOOM<span>21</span></div></div>
+  ${markSvg(420, 'class="ghost"').replace(/#000000|#f7931a/gi, '#ffffff')}
+  <div class="brand">${sized(logoWordmark, 200, 40)}</div>
   <div class="head">Sell from any page<br>with a Buy button</div>
   <div class="sub">Lightning, Bitcoin or card. Order, stock and invoice in Loom21.</div>
   <div class="card">
@@ -76,9 +77,11 @@ async function art(browser) {
     await page.screenshot({ path: out(name) });
     await page.close();
   }
-  // An SVG icon too: WordPress.org prefers it where it can.
-  const { writeFileSync } = await import('node:fs');
-  writeFileSync(out('icon.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-128 -128 256 256"><rect x="-128" y="-128" width="256" height="256" fill="#fff"/><g transform="scale(0.98)">${mark({ w: 18, g: 5 })}</g></svg>`);
+  // An SVG icon too: WordPress.org prefers it where it can. The mark on white, with the PNGs' margin.
+  writeFileSync(
+    out('icon.svg'),
+    logoMark.replace('viewBox="0 0 12.7 12.7">', 'viewBox="-1.27 -1.27 15.24 15.24"><rect x="-1.27" y="-1.27" width="15.24" height="15.24" fill="#fff"/>') + '\n',
+  );
 }
 
 const WP = process.env.WP_URL ?? 'http://localhost:8080';
