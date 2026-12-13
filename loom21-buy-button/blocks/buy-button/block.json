@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "loom21/buy-button",
+	"version": "1.0.0",
+	"title": "Loom21 Buy button",
+	"category": "widgets",
+	"icon": "cart",
+	"description": "Sell a Loom21 product: a Buy button with Lightning, on-chain Bitcoin and card checkout.",
+	"keywords": [ "buy", "bitcoin", "lightning", "shop", "checkout" ],
+	"textdomain": "loom21-buy-button",
+	"attributes": {
+		"product": { "type": "string", "default": "" },
+		"productName": { "type": "string", "default": "" },
+		"label": { "type": "string", "default": "" },
+		"quantity": { "type": "integer", "default": 1 },
+		"showPrice": { "type": "string", "enum": [ "", "show", "hide" ], "default": "" },
+		"showQuantity": { "type": "string", "enum": [ "", "show", "hide" ], "default": "" },
+		"priceDisplay": { "type": "string", "enum": [ "", "both", "fiat", "sats" ], "default": "" },
+		"theme": { "type": "string", "enum": [ "", "auto", "light", "dark" ], "default": "" },
+		"accent": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "left", "center", "right" ],
+		"spacing": { "margin": true }
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./editor.css"
+}

@@ -1,0 +1,51 @@
+.loom21-bb-editor .components-placeholder__fieldset,
+.loom21-bb-body {
+	width: 100%;
+	display: block;
+}
+
+.loom21-bb-body .components-notice {
+	margin: 0 0 12px;
+}
+
+.loom21-bb-card {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	flex-wrap: wrap;
+}
+
+.loom21-bb-thumb {
+	width: 64px;
+	height: 64px;
+	object-fit: cover;
+	border-radius: 6px;
+}
+
+.loom21-bb-info {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 6px;
+	flex: 1 1 200px;
+}
+
+.loom21-bb-button {
+	display: inline-block;
+	padding: 8px 18px;
+	border-radius: 8px;
+	background: #6d28d9;
+	color: #fff;
+	font-weight: 600;
+}
+
+.loom21-bb-soldout {
+	color: #b32d2e;
+	font-size: 12px;
+}
+
+.loom21-bb-hint {
+	color: #757575;
+	font-size: 12px;
+	margin: 4px 0 0;
+}

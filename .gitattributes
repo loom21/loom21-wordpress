@@ -1,0 +1,5 @@
+* text=auto eol=lf
+# The bundled Buy button must stay byte for byte the release's file.
+loom21-buy-button/assets/buy-button.js -text
+*.png binary
+*.webp binary
