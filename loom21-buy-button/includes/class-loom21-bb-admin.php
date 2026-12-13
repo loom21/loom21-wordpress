@@ -176,7 +176,7 @@ final class Loom21_BB_Admin {
 	public static function field_accent() {
 		$s = Loom21_BB_Settings::get();
 		printf(
-			'<input type="text" id="loom21-bb-accent" name="%1$s[accent]" value="%2$s" class="small-text code" maxlength="7" placeholder="#6d28d9" pattern="#([0-9a-fA-F]{3}){1,2}">',
+			'<input type="text" id="loom21-bb-accent" name="%1$s[accent]" value="%2$s" class="code" style="width:8em" maxlength="7" placeholder="#6d28d9" pattern="#([0-9a-fA-F]{3}){1,2}">',
 			esc_attr( Loom21_BB_Settings::OPTION ),
 			esc_attr( $s['accent'] )
 		);

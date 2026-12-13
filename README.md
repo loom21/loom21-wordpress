@@ -69,7 +69,22 @@ To stop: `docker compose down` (add `-v` to delete the site).
    ```
 
 4. **First release only:** submit the zip at https://wordpress.org/plugins/developers/add/ from the `loom21` wordpress.org account. Review takes from days to a few weeks; reply to the reviewers' email from the same account.
-5. **After approval**, releases go through the plugin's SVN repository: `trunk/` gets the folder's contents, `tags/<version>/` a copy, and `assets/` the directory's pictures (`banner-772x250.png`, `banner-1544x500.png`, `icon-256x256.png`, `screenshot-1.png` … matching `readme.txt`'s Screenshots section).
+5. **After approval**, releases go through the plugin's SVN repository: `trunk/` gets the folder's contents, `tags/<version>/` a copy, and `assets/` the contents of `.wordpress-org/` (never inside the plugin zip).
+
+## The directory's pictures (`.wordpress-org/`)
+
+The icon (`icon.svg`, `icon-128x128.png`, `icon-256x256.png`), the banner (`banner-772x250.png`, `banner-1544x500.png`) and `screenshot-1.png` … `screenshot-3.png`, in the order and with the captions of `readme.txt`'s Screenshots section. All are made by `dev/art/render.mjs` (Playwright from the buy-button repository next to this one):
+
+```powershell
+node dev/art/render.mjs art
+```
+
+```powershell
+node dev/art/render.mjs screenshots
+```
+
+- **The mark** is drawn in code (`dev/art/mark.mjs`), redrawn from loom21.com's 30 px favicon: six bands, alternating `#F7931A` and black. Replace it with the original vector logo when there is one. The banner's purple is loom21.com's `--brand` (`#673ab7`).
+- **The screenshots** come from the local site above with the mock API. They expect the site named "Honey & Co" and the page "Our honey" (`WP_PAGE`, default 9) with the paragraph and the Buy button block; the test pages hidden; Plugin Check deactivated, so the Settings menu is the usual one. The editor's picker and the settings page are signed in; the checkout is signed out, as a visitor sees it.
 
 ## License
 

@@ -63,5 +63,6 @@ createServer(async (req, res) => {
   for await (const chunk of req) body += chunk;
   const answer = api.handle({ method: req.method, path: url.pathname, headers: req.headers, body: body ? JSON.parse(body) : undefined });
   res.writeHead(answer.status, { ...answer.headers, ...head });
-  res.end(answer.body == null ? undefined : JSON.stringify(answer.body));
+  // The Buy button repository's mock gives its demo pictures as paths; the real API gives full addresses.
+  res.end(answer.body == null ? undefined : JSON.stringify(answer.body).replaceAll('"/demo/', `"http://${req.headers.host}/demo/`));
 }).listen(port, () => console.log(`Mock Storefront API: http://localhost:${port}/storefront/v1 (allowed: ${allowed.join(', ')})`));
